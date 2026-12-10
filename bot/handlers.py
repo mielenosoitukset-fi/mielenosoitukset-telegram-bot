@@ -645,9 +645,9 @@ async def config(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     is_grp = _is_group(update)
 
     if is_grp:
-        if not await _is_chat_admin(update):
-            await update.effective_message.reply_text("❌ Vain ryhmän ylläpitäjä voi asettaa tokenia.")
-            return
+        # The token is global for the whole bot, so a group admin must not set it.
+        await update.effective_message.reply_text("❌ Tokenin voi asettaa vain botin ylläpitäjä yksityisviestissä.")
+        return
     else:
         if not await _is_admin(chat_id):
             await update.effective_message.reply_text("❌ Sinulla ei ole oikeutta määrittää tokenia.")
@@ -728,6 +728,10 @@ async def on_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     is_entity = _is_group(update) or _is_channel(update)
 
     if data == "noop":
+        return
+
+    # In groups any member can press a button. Only group admins change subscriptions.
+    if _is_group(update) and not await _is_chat_admin(update):
         return
 
     if data == "back_menu":
