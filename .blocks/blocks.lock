@@ -1,0 +1,9 @@
+[json-peek]
+source = 'registry:json-peek@0.1.0'
+version = '0.1.0'
+hash = '6a6aa0c6a5d1'
+
+[replace-in-file]
+source = 'registry:replace-in-file@0.1.0'
+version = '0.1.0'
+hash = '7a6e17a42e94'
